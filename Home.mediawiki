@@ -2,6 +2,10 @@
 == Конструктор ==
 TTxtKV(FilePath:String[,Separator:String])
 
+FilePath путь к файлу
+
+Separator разделитель, по умолчанию табулятор
+
 == Метод Find ==
 Find(key:String)
 key ключ для поиска в файле
