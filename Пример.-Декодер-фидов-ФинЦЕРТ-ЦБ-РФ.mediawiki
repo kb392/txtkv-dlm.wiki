@@ -23,7 +23,7 @@
 
 Файл passport_hashes.csv банк должен знать откуда брать.
 
-Файл passport_hashes.csv можно изготовить при помощи RSL так:
+Файл fincert-passport-hash.txt можно изготовить при помощи RSL так:
 
  import opsel;
  file f ("fincert-passport-hash.txt") txt write;
@@ -44,8 +44,8 @@
      RemProgress();
      UseProgress(r-r_first);
  end;
-RemProgress();
-Close(f);
+ RemProgress();
+ Close(f);
 
 
 
