@@ -17,7 +17,6 @@
      end;
  end;
  PrintLn("Time: "+String(Time()-time_start));
-     
  Close(f);
  PrintLn("Найдено   : "+String(cnt_found:3));
  PrintLn("Не найдено: "+String(cnt_notfound:3));
