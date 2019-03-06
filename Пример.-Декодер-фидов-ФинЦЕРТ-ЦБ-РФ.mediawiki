@@ -1,0 +1,51 @@
+ import "txtkv.d32";
+ var obj=TTxtKV("fincert-passport-hash.txt","\t");
+ setdelim(",");
+ file f ("passport_hashes.csv") txt;
+ next(f);
+ var r, cnt_found=0, cnt_notfound=0;
+ var time_start=time();
+ while (next(f))
+     Print(f(0)+": ");
+     r=obj.find(f(0));
+     if ((valtype(r)==V_BOOL) and not r)
+         PrintLn("{NOT FOUND}");
+         cnt_notfound=cnt_notfound+1;
+     else
+         PrintLn(String(r));
+         cnt_found=cnt_found+1
+     end;
+ end;
+ PrintLn("Time: "+String(Time()-time_start));
+ Close(f);
+ PrintLn("Найдено   : "+String(cnt_found:3));
+ PrintLn("Не найдено: "+String(cnt_notfound:3));
+
+Файл passport_hashes.csv банк должен знать откуда брать.
+
+Файл passport_hashes.csv можно изготовить при помощи RSL так:
+
+ import opsel;
+ file f ("fincert-passport-hash.txt") txt write;
+ var r,y,i:integer;
+ var s;
+ var r_first=1, r_last=99;
+ var pot=3;
+ InitProgress(r_last-r_first,null,String(r));
+ for(r,r_first,r_last,1) //region
+     InitProgress(99,null,String(r));
+     for(y,0,99,1) //year
+         for(i,0,999999)  //number
+             s=String(r:o:2)+String(y:o:2)+String(i:o:6);
+             Insert(f,opselHash("sha256",s)+"\t"+s);
+         end;
+         UseProgress(y);
+     end;
+     RemProgress();
+     UseProgress(r-r_first);
+ end;
+RemProgress();
+Close(f);
+
+
+
